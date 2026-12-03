@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>رحلة إتقان الحفظ في نصف ساعة — سورة الأعراف (٢٣–٣٠)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efdc; --paper:#fffaf0; --ink:#2b2416; --muted:#7a6c4f;
+  --gold:#b8892b; --gold2:#e9c46a; --green:#1f6f50; --green2:#2e9e72;
+  --blue:#1f5f9e; --orange:#b5651d; --red:#c0392b; --line:#e6d8b5;
+  --s0:#2e7d5b; --s1:#1f5f9e; --s2:#b5651d;
+  --shadow:0 6px 18px rgba(80,60,20,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  background-image:radial-gradient(circle at 20% 0%,#fff7e0 0,transparent 40%),radial-gradient(circle at 100% 100%,#efe1bb 0,transparent 45%);
+  min-height:100vh;padding-bottom:40px}
+.q{font-family:'Amiri Quran','KFGQPC Uthmanic Script HAFS','Amiri','Scheherazade New','Noto Naskh Arabic','Geeza Pro','Traditional Arabic',serif;line-height:2.3}
+button{font-family:inherit;cursor:pointer;border:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#123d2d,#1f6f50);color:#fff;box-shadow:var(--shadow)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 6px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.brand .logo{width:36px;height:36px;border-radius:10px;background:var(--gold2);color:#123d2d;display:grid;place-items:center;font-size:20px}
+.brand small{display:block;font-weight:500;opacity:.8;font-size:11px}
+.stats{display:flex;gap:6px}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.chip.warn{background:#e67e22}
+.prog{height:6px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),#fff3c4);transition:width .5s}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:7px 11px;font-size:13px;font-weight:700;display:flex;gap:5px;align-items:center}
+nav button.on{background:var(--gold2);color:#123d2d}
+nav button .ok{font-size:11px}
+
+/* Common */
+section.st{display:none;animation:fade .35s}
+section.st.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+h2.t{display:flex;align-items:center;gap:10px;font-size:20px;margin:18px 0 6px}
+h2.t .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--green);color:#fff}
+.sub{color:var(--muted);font-size:14px;margin:0 0 6px;line-height:1.7}
+.btn{background:var(--green);color:#fff;border-radius:14px;padding:12px 18px;font-size:16px;font-weight:800;box-shadow:0 4px 0 #134733;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #134733}
+.btn.gold{background:var(--gold);box-shadow:0 4px 0 #8a6519}
+.btn.ghost{background:#efe5c9;color:var(--ink);box-shadow:0 4px 0 #d8c89f}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:11px}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+.tag{display:inline-block;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}
+.ayno{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 4px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-family:'Tajawal';font-size:13px;font-weight:800;margin:0 4px;vertical-align:middle;background:#fff8e6}
+.toast{position:fixed;top:8px;left:50%;transform:translateX(-50%) translateY(-150px);font-size:14px;background:#123d2d;color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;z-index:99;transition:transform .35s;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+/* Start */
+.hero{text-align:center;padding:22px 14px;background:linear-gradient(160deg,#fffaf0,#f3e6c2);border:2px solid var(--gold2)}
+.hero h1{margin:6px 0;font-size:26px;color:#123d2d}
+.hero .basm{font-size:24px;color:var(--green)}
+.form{display:grid;gap:10px;max-width:440px;margin:14px auto 0;text-align:right}
+.form label{font-weight:700;font-size:14px}
+.form input,.form select{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);font-family:inherit;font-size:16px;background:#fff}
+.lessonPick{width:100%;display:flex;gap:12px;align-items:center;background:#fff;border:3px dashed var(--gold2);border-radius:16px;padding:12px;text-align:right;transition:.25s;color:var(--ink)}
+.lessonPick .pg{flex:0 0 64px;height:84px;border-radius:8px;background:linear-gradient(160deg,#fff8dc,#f1dfa9);border:2px solid var(--gold);display:grid;place-items:center;font-family:'Amiri Quran',serif;font-size:13px;color:var(--green);box-shadow:inset 0 0 0 4px #fffaf0}
+.lessonPick b{display:block;font-size:17px}
+.lessonPick small{color:var(--muted)}
+.lessonPick.on{border-style:solid;border-color:var(--green2);background:#eefaf3}
+.pledge{display:none;margin-top:6px;color:var(--green);font-weight:800;font-size:14px}
+.lessonPick.on + .pledge{display:block}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.plan div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.plan b{display:block;font-size:22px}
+.map{display:grid;gap:8px}
+.mapi{display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 12px;color:#fff;font-weight:700}
+.mapi span.big{font-size:26px}
+.mapi small{display:block;font-weight:500;opacity:.9}
+
+/* Mushaf view */
+.mushaf{background:#fffdf5;border:3px double var(--gold);border-radius:16px;padding:14px 16px;font-size:25px;text-align:justify}
+.mushaf .aya{border-radius:8px;padding:0 2px;transition:background .3s}
+.mhead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-family:'Tajawal';margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+
+/* Understand */
+.ucard{border-right:6px solid var(--s0)}
+.uh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.uh .em{font-size:30px}
+.uh b{font-size:17px}
+.uq{font-size:23px;background:#fffdf5;border-radius:12px;padding:6px 10px;margin:6px 0}
+.mean{background:#f2f8f4;border-radius:12px;padding:10px 12px;line-height:1.9;font-size:15.5px}
+.glist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gw{background:#fff4d6;border:1px solid var(--gold2);border-radius:12px;padding:4px 10px;font-size:14px}
+.gw .q{font-size:19px;line-height:1.6}
+.gw .gm{display:none;color:var(--green);font-weight:700}
+.gw.open .gm{display:inline}
+.lesson{margin-top:8px;font-size:14px;color:#6b4a12;background:#fff7e3;border-radius:10px;padding:7px 10px}
+
+/* Dabt */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.dc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;position:relative;box-shadow:var(--shadow);transition:.2s}
+.dc.done{border-color:var(--green2);background:#f1faf5}
+.dc .dw{font-size:26px;text-align:center;color:#123d2d;line-height:2}
+.dc .dn{font-size:14.5px;line-height:1.8}
+.dc .top{display:flex;justify-content:space-between;align-items:center}
+.t-tj{background:#e3f0ff;color:var(--blue)} .t-db{background:#e8f6ee;color:var(--green)} .t-tn{background:#fde8e4;color:var(--red)} .t-mn{background:#fff1d6;color:#8a5a00}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.chain .lk{background:#fff;border:2px solid var(--gold2);border-radius:12px;padding:2px 10px;font-size:20px}
+.chain .ar{color:var(--gold);font-weight:800}
+.tips li{margin-bottom:8px;line-height:1.8}
+
+/* Hifz */
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.dot{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--line);font-weight:800;color:var(--muted)}
+.dot.cur{border-color:var(--gold);color:var(--gold);transform:scale(1.1)}
+.dot.done{background:var(--green2);border-color:var(--green2);color:#fff}
+.stage{font-size:28px;text-align:center;background:#fffdf5;border:3px double var(--gold);border-radius:18px;padding:16px 12px;min-height:120px;line-height:2.4}
+.w{display:inline-block;padding:0 3px;border-radius:8px;transition:filter .25s,background .25s}
+.w.h{filter:blur(7px);background:#e8dcbc;cursor:pointer;user-select:none}
+.w.peek{filter:none;background:#fff1b8}
+.steps{display:grid;gap:6px;margin-top:10px}
+.stp{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14.5px;opacity:.6}
+.stp.cur{opacity:1;border:2px solid var(--gold);background:#fffaf0;font-weight:700}
+.stp.ok{opacity:1;background:#eaf7f0;border-color:#bfe5d1}
+.stp .si{font-size:20px}
+.stp .sc{margin-inline-start:auto;font-weight:800;color:var(--gold)}
+.bigc{display:block;width:100%;margin-top:12px;padding:16px;font-size:19px}
+.vtimer{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:800;color:var(--muted);font-size:14px}
+.vtimer .bar{width:140px;height:8px;background:#eadfc2;border-radius:9px;overflow:hidden}
+.vtimer .bar i{display:block;height:100%;background:var(--green2);width:100%;transition:width 1s linear}
+.tools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+select.rc{padding:8px;border-radius:10px;border:1px solid var(--line);font-family:inherit;background:#fff}
+
+/* Games */
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.gtabs button{background:#efe5c9;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;color:var(--ink)}
+.gtabs button.on{background:var(--blue);color:#fff}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:22px;text-align:center;transition:.2s}
+.opt.right{background:#dff5e9;border-color:var(--green2)}
+.opt.wrong{background:#fde3df;border-color:var(--red);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.blank{display:inline-block;min-width:90px;border-bottom:3px dashed var(--gold);margin:0 4px;color:var(--green)}
+.qtxt{font-size:25px;text-align:center;background:#fffdf5;border-radius:14px;padding:10px}
+.ord{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.ordb{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px;font-size:22px}
+.ordb.right{background:#dff5e9;border-color:var(--green2)}
+.ordb.wrong{background:#fde3df;border-color:var(--red);animation:shake .35s}
+.ordb .num{font-family:'Tajawal';font-size:13px;color:var(--green);font-weight:800;display:block}
+.spot .w{cursor:pointer;background:#fff;border:1px dashed transparent}
+.spot .w:hover{border-color:var(--gold2)}
+.spot .w.bad{background:#fde3df;text-decoration:line-through;color:var(--red)}
+.spot .w.miss{background:#eee}
+.fix{color:var(--green);font-weight:800}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:14px}
+.result{font-size:18px;font-weight:800;color:var(--green);text-align:center;margin-top:10px}
+
+/* Mastery */
+.mrow{border-bottom:1px dashed var(--line);padding:8px 0}
+.mrow .stage{font-size:24px;min-height:auto;border:none;padding:4px;background:transparent;text-align:right}
+.rate{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rate button{border-radius:10px;padding:6px 10px;font-weight:800;font-size:13px;background:#f0e8d2;color:var(--ink)}
+.rate button.on.r3{background:var(--green2);color:#fff}
+.rate button.on.r2{background:#e9a23b;color:#fff}
+.rate button.on.r1{background:var(--red);color:#fff}
+
+/* Certificate */
+.cert{background:linear-gradient(160deg,#fffdf6,#f7ebc8);border:6px double var(--gold);border-radius:22px;padding:22px 16px;text-align:center;position:relative;overflow:hidden}
+.cert:before{content:"۞";position:absolute;font-size:220px;color:rgba(184,137,43,.07);top:-30px;left:-20px}
+.cert h3{font-size:24px;color:#123d2d;margin:6px 0}
+.cert .nm{font-size:30px;font-weight:800;color:var(--green);margin:8px 0}
+.stars{font-size:40px;letter-spacing:6px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.cgrid div{background:#fff;border-radius:12px;padding:8px;font-size:12px;border:1px solid var(--line)}
+.cgrid b{display:block;font-size:20px;color:#123d2d}
+.sign{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:14px;gap:8px;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;line-height:1.9}
+.conf{position:fixed;top:-20px;font-size:22px;z-index:98;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media (max-width:520px){.mushaf{font-size:21px}.stage{font-size:24px}.qtxt{font-size:21px}.opt{font-size:19px}.brand small{display:none}.chip{font-size:12px;padding:4px 8px}}
+
+/* compact hifz */
+.hzbar{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:16px}
+.hzbar .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--green);color:#fff;font-size:16px}
+.hzbar .sub{margin-inline-start:auto!important;font-size:12.5px}
+.hzcard{padding:10px;margin-top:8px}
+.hzcard .dots{margin:0 0 6px;gap:4px;scroll-margin-top:125px}
+.hzcard .dot{width:34px;height:34px;font-size:13px}
+.hzcard .dot.cur{transform:scale(1.08)}
+.hzinfo{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--green);margin-bottom:6px}
+.hzinfo .vtimer{font-size:12px}
+.hzinfo .vtimer .bar{width:70px;display:inline-block}
+.hzcard .stage{padding:8px 10px;min-height:90px;line-height:2.15}
+.ctrl{display:flex;gap:6px;margin-top:8px;align-items:stretch}
+.ctrl #countBtn{flex:1;padding:13px 8px;font-size:18px}
+.nb{flex:0 0 52px;border-radius:14px;background:#efe5c9;color:var(--ink);font-size:24px;font-weight:800;box-shadow:0 4px 0 #d8c89f}
+.nb:active{transform:translateY(3px);box-shadow:0 1px 0 #d8c89f}
+.pills{display:flex;gap:4px;margin-top:8px;justify-content:center;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:3px;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;opacity:.55}
+.pill.ok{background:#eaf7f0;border-color:#bfe5d1;opacity:1}
+.pill.cur{border:2px solid var(--gold);background:#fffaf0;opacity:1;font-weight:800}
+.hzcard .tools{margin-top:8px;gap:5px}
+.hzcard .tools .btn.sm{padding:7px 10px;font-size:13px}
+@media (max-width:520px){.hzcard .stage{font-size:22px}}
+
+.player{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#123d2d,#1f6f50);color:#fff;border-radius:16px;padding:8px 10px;margin-bottom:8px}
+.pp{flex:0 0 52px;height:52px;border-radius:50%;background:var(--gold2);color:#123d2d;font-size:22px;font-weight:900;box-shadow:0 3px 0 #8a6519;display:grid;place-items:center}
+.pp:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6519}
+.pp.playing{background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(233,196,106,.7)}70%{box-shadow:0 0 0 10px rgba(233,196,106,0)}100%{box-shadow:0 0 0 0 rgba(233,196,106,0)}}
+.pbody{flex:1;min-width:0}
+.ptop{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.pbar{height:8px;background:rgba(255,255,255,.25);border-radius:9px;margin:6px 0;cursor:pointer;overflow:hidden;direction:rtl}
+.pbar i{display:block;height:100%;width:0;background:var(--gold2);border-radius:9px;transition:width .2s linear}
+.popt{display:flex;gap:4px;align-items:center;font-size:12px;flex-wrap:wrap}
+.rp{width:28px;height:26px;border-radius:8px;background:rgba(255,255,255,.15);color:#fff;font-weight:800;font-size:13px}
+.rp.on{background:var(--gold2);color:#123d2d}
+.popt .rc{padding:3px 6px;font-size:12px;margin-inline-start:auto;border-radius:8px}
+.eye{background:#efe5c9;color:var(--ink);border-radius:10px;padding:5px 10px;font-weight:800;font-size:13px}
+.eye.on{background:var(--gold2)}
+.stage .aw.now{background:#fff3c4;border-radius:8px}
+.kbd{display:none;text-align:center;font-size:12px;color:var(--muted);margin-top:6px}
+@media (min-width:760px){.kbd{display:block}}
+
+.infoBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:14px auto 0}
+.ibtn{background:#fff;border:2px solid var(--gold2);border-radius:18px;padding:12px 8px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 4px 0 #e2cf96;transition:transform .15s}
+.ibtn:hover{transform:translateY(-2px)} .ibtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e2cf96}
+.ibtn .ii{font-size:34px;animation:bob 2.4s ease-in-out infinite}
+.ibtn:nth-child(2) .ii{animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-6deg)}}
+.ibtn b{font-size:14.5px} .ibtn small{color:var(--muted);font-size:11.5px}
+.pop{position:fixed;inset:0;z-index:120;background:rgba(18,61,45,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;pointer-events:none;transition:opacity .45s}
+.pop.on{opacity:1;pointer-events:auto}
+.popc{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:linear-gradient(160deg,#fffdf6,#f6e9c4);border:4px double var(--gold);border-radius:24px;padding:18px 14px 12px;transform:scale(.6) rotate(-3deg);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+.pop.on .popc{transform:none;opacity:1}
+.pop.out .popc{transform:scale(.85) translateY(40px);opacity:0;filter:blur(4px);transition:all .6s ease-in}
+.px{position:absolute;top:8px;left:10px;width:34px;height:34px;border-radius:50%;background:#efe5c9;font-size:16px;font-weight:900;color:var(--ink)}
+.popc h3{text-align:center;margin:0 0 4px;color:#123d2d;font-size:21px}
+.popc{scrollbar-width:thin}
+.popc .ps{text-align:center;color:var(--muted);font-size:13px;margin-bottom:10px}
+.tl{display:grid;gap:8px}
+.tli{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 12px;border-right:6px solid var(--green2);opacity:0;transform:translateX(-30px)}
+.pop.on .tli{animation:slideIn .45s forwards}
+@keyframes slideIn{to{opacity:1;transform:none}}
+.tli .e{font-size:28px} .tli b{display:block;font-size:15px} .tli small{color:var(--muted);font-size:12.5px}
+.tli .min{margin-inline-start:auto;background:#e8f6ee;color:var(--green);border-radius:10px;padding:4px 9px;font-weight:800;font-size:13px;white-space:nowrap}
+.tot{text-align:center;margin-top:10px;font-weight:800;color:var(--green);font-size:16px;opacity:0}
+.pop.on .tot{animation:slideIn .5s forwards;animation-delay:1.2s}
+.msec{border-radius:16px;overflow:hidden;margin-bottom:10px;background:#fff;opacity:0;transform:translateY(20px)}
+.pop.on .msec{animation:slideIn .5s forwards}
+.msec .mh{color:#fff;padding:8px 12px;font-weight:800;display:flex;gap:8px;align-items:center}
+.msec .mh span.big{font-size:24px} .msec .mh small{display:block;font-weight:500;opacity:.9;font-size:12px}
+.msec ul{margin:0;padding:8px 12px;list-style:none}
+.msec li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.7;border-bottom:1px dashed var(--line)}
+.msec li:last-child{border:none}
+.ptimer{height:5px;background:#eadfc2;border-radius:9px;overflow:hidden;margin-top:10px}
+.ptimer i{display:block;height:100%;width:100%;background:var(--gold)}
+.phint{text-align:center;font-size:11.5px;color:var(--muted);margin-top:6px}
+.phint span{color:var(--green);font-weight:800;cursor:pointer}
+
+.idrow{display:flex;gap:8px;align-items:stretch}
+.idmid{flex:1;display:grid;gap:7px;min-width:0}
+.side{flex:0 0 62px;background:linear-gradient(180deg,#fff6d8,#efd894);color:#123d2d;border:2px solid var(--gold2);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px;font-weight:800;box-shadow:0 4px 0 #d8bf75;transition:transform .15s}
+.side:active{transform:translateY(3px);box-shadow:0 1px 0 #d8bf75}
+.side .ii{font-size:26px;animation:bob 2.4s ease-in-out infinite}
+.side:last-child .ii{animation-delay:1.2s}
+.side .sl{font-size:11.5px;line-height:1.35;text-align:center}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+
+.hero > .sub{margin:0 0 2px;font-size:13px}
+.hero .form label{font-size:13px}
+.lessonPick{padding:8px 10px}
+.lessonPick .pg{flex-basis:52px;height:66px}
+.lessonPick b{font-size:15px}
+
+@media (max-width:520px){.hero h1{font-size:19.5px}.hero .basm{font-size:18px}}
+
+.projRate{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:440px;margin:0 auto}
+.projRate button{aspect-ratio:1;border-radius:10px;background:#f0e8d2;color:var(--ink);font-weight:800;font-size:15px;transition:transform .15s}
+.projRate button:hover{transform:scale(1.12)}
+.projRate button.fill{background:var(--gold2)}
+.projRate button.on{background:var(--green);color:#fff;transform:scale(1.15)}
+.projMsg{margin-top:8px;font-weight:800;color:var(--green);min-height:22px}
+.projLine{margin-top:8px;font-size:14px;color:#123d2d}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body{background:#fff!important;padding:0}
+  header,footer,nav,.toast,.pop,.conf,.noprint,section.st > *:not(#certBox),#certBox > *:not(#cert){display:none!important}
+  section.st{display:none!important} section#s5{display:block!important;animation:none}
+  main.wrap{max-width:none;padding:0}
+  #cert{box-shadow:none;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cert *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <div class="brand"><div class="logo">📖</div><div>رحلة إتقان الحفظ في نصف ساعة<small>سورة الأعراف • الآيات ٢٣–٣٠</small></div></div>
+      <div class="stats">
+        <span class="chip" id="hPts">⭐ ٠</span>
+        <span class="chip" id="hTime">⏱ ٠٠:٠٠</span>
+      </div>
+    </div>
+    <div class="prog"><i id="hProg"></i></div>
+    <nav id="nav"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 0 START -->
+<section class="st on" id="s0">
+  <div class="card hero">
+    <div class="q basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
+    <h1>🌟 رحلة إتقان الحفظ في نصف ساعة</h1>
+    <p class="sub">خمس محطات تأخذك من <b>الفهم</b> إلى <b>الإتقان</b> في أقل من نصف ساعة بإذن الله</p>
+    <div class="form">
+      <div class="idrow">
+        <button type="button" class="side" onclick="openPop('plan')"><span class="ii">⏱️</span><span class="sl">خطة النصف ساعة</span></button>
+        <div class="idmid">
+          <div><label>✍️ اسمك</label><input id="fName" placeholder="اكتب اسمك الثلاثي"></div>
+          <div><label>🏫 فصلك</label>
+            <select id="fClass"><option>ثاني أول</option><option>ثاني ثاني</option><option selected>ثاني ثالث</option></select></div>
+        </div>
+        <button type="button" class="side" onclick="openPop('map')"><span class="ii">🧭</span><span class="sl">خريطة معاني آيات الصفحة</span></button>
+      </div>
+      <div><label>📖 الدرس — اختر صفحتك واعزم على حفظها</label>
+        <button type="button" class="lessonPick" id="fLesson" onclick="pickLesson()">
+          <span class="pg" style="font-family:Tajawal;font-weight:800;font-size:14px;line-height:1.4;text-align:center">👆<br>اضغط<br>هنا</span>
+          <span><b>سورة الأعراف — من الآية ٢٣ إلى الآية ٣٠</b><small>الجزء الثامن • من «قالا ربنا» إلى «مهتدون»</small><br><small id="pickHint">👆 اضغط لاختيار الصفحة</small></span>
+        </button>
+        <div class="pledge">🤝 عزمتُ على حفظ هذه الصفحة وإتقانها بإذن الله</div>
+      </div>
+      <button class="btn gold" style="font-size:19px" onclick="startTrip()">🚀 ابدأ الرحلة</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- 1 UNDERSTAND -->
+<section class="st" id="s1">
+  <h2 class="t"><span class="ic">🧠</span>المحطة الأولى: افهم قبل أن تحفظ</h2>
+  <p class="sub">ما تفهمه يثبت في ذاكرتك أسرع. اقرأ معنى كل آية، واضغط على الكلمات الذهبية لتعرف معناها، ثم اضغط «فهمتُها».</p>
+  <div class="card">
+    <div class="mhead"><span>الجزء ٨</span><span>حفص عن عاصم</span><span>سورة الأعراف</span></div>
+    <div class="mushaf q" id="mushaf1"></div>
+  </div>
+  <div id="uList"></div>
+  <div class="center"><button class="btn" onclick="go(2)">التالي: محطة الضبط 🎯</button></div>
+</section>
+
+<!-- 2 DABT -->
+<section class="st" id="s2">
+  <h2 class="t"><span class="ic">🎯</span>المحطة الثانية: اضبط الكلمات الصعبة</h2>
+  <p class="sub">هذه الكلمات يكثر فيها الخطأ. اقرأ كل بطاقة بصوت مسموع مرتين، ثم اضغط «ضبطتُها ✓».
+  <br><span class="tag t-db">ضبط</span> <span class="tag t-tj">تجويد</span> <span class="tag t-tn">تنبيه</span> <span class="tag t-mn">معنى</span></p>
+  <div class="dgrid" id="dGrid"></div>
+
+  <div class="card">
+    <h2 class="t" style="margin-top:0"><span class="ic" style="background:var(--gold)">🔗</span>مفاتيح الربط: بدايات الآيات</h2>
+    <p class="sub">احفظ هذه السلسلة أولًا؛ فهي «الهيكل العظمي» للصفحة:</p>
+    <div class="chain q" id="chain"></div>
+    <div class="lesson center" style="margin-top:12px;font-size:15px">💡 قاعدة سهلة: <b>«ثلاثة أقوال، ثم ندائان، ثم: وإذا — قل — فريقًا»</b></div>
+  </div>
+
+  <div class="card">
+    <h2 class="t" style="margin-top:0"><span class="ic" style="background:var(--blue)">🧩</span>متشابهات وروابط ذكية</h2>
+    <ul class="tips">
+      <li>🌍 <b>الأرض ← فيها ← فيها ← منها:</b> تنتهي آية ٢٤ بذكر الأرض، فتبدأ آية ٢٥ بالحديث عنها: <span class="q">فِيهَا تَحۡيَوۡنَ ... وَفِيهَا تَمُوتُونَ ... وَمِنۡهَا تُخۡرَجُونَ</span> — بترتيب حياة الإنسان: حياة ← موت ← بعث.</li>
+      <li>👕 <b>اللباس ثلاث مرات:</b> <span class="q">لِبَاسٗا يُوَٰرِي</span> ثم <span class="q">وَلِبَاسُ ٱلتَّقۡوَىٰ</span> (آية ٢٦) ثم <span class="q">يَنزِعُ عَنۡهُمَا لِبَاسَهُمَا</span> (آية ٢٧).</li>
+      <li>📣 <b>النداء الأول نعمة، والثاني تحذير:</b> <span class="q">يَٰبَنِيٓ ءَادَمَ قَدۡ أَنزَلۡنَا</span> ثم <span class="q">يَٰبَنِيٓ ءَادَمَ لَا يَفۡتِنَنَّكُمُ</span>.</li>
+      <li>⚠️ <b>انتبه للخاتمتين:</b> آية ٢٧: <span class="q">أَوۡلِيَآءَ لِلَّذِينَ لَا يُؤۡمِنُونَ</span> — أما آية ٣٠: <span class="q">أَوۡلِيَآءَ مِن دُونِ ٱللَّهِ</span>.</li>
+      <li>⚖️ <b>الفحشاء ↔ القسط:</b> آية ٢٨ تنفي أن الله يأمر بالفحشاء، فتأتي آية ٢٩ بما أمر به حقًا: <span class="q">قُلۡ أَمَرَ رَبِّي بِٱلۡقِسۡطِ</span>. وكلتاهما فيها <b>«قُلۡ»</b>.</li>
+      <li>🔄 <b>العودة ← الفريقان:</b> آية ٢٩ تنتهي <span class="q">كَمَا بَدَأَكُمۡ تَعُودُونَ</span>، وعند العودة ينقسم الناس: <span class="q">فَرِيقًا هَدَىٰ وَفَرِيقًا حَقَّ عَلَيۡهِمُ ٱلضَّلَٰلَةُ</span>.</li>
+    </ul>
+  </div>
+  <div class="center"><button class="btn" onclick="go(3)">التالي: الحفظ بالتكرار 🔁</button></div>
+</section>
+
+<!-- 3 HIFZ -->
+<section class="st" id="s3">
+  <div class="hzbar"><span class="ic">🔁</span><b>الحفظ بالتكرار</b><span class="sub" style="margin:0">استمع ← اقرأ ← أخفِ ← سمّع</span></div>
+  <div class="card hzcard">
+    <div class="dots" id="dots"></div>
+
+    <div class="player" id="player">
+      <button class="pp" id="pp" onclick="togglePlay()" aria-label="تشغيل">▶</button>
+      <div class="pbody">
+        <div class="ptop"><span id="ptitle">🎧 استمع للآية</span><span id="ptime">٠:٠٠</span></div>
+        <div class="pbar" id="pbar" onclick="seek(event)"><i id="pfill"></i></div>
+        <div class="popt">
+          <span>🔁 التكرار:</span>
+          <button class="rp" data-r="1" onclick="setRep(1)">١</button>
+          <button class="rp" data-r="3" onclick="setRep(3)">٣</button>
+          <button class="rp" data-r="5" onclick="setRep(5)">٥</button>
+          <select class="rc" id="reciter" onchange="saveRec();stopAudio()">
+            <option value="Husary_128kbps">الحصري</option>
+            <option value="Husary_Muallim_128kbps">الحصري (المعلّم)</option>
+            <option value="Minshawy_Murattal_128kbps">المنشاوي</option>
+            <option value="Alafasy_128kbps">العفاسي</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="hzinfo"><span id="stepLbl"></span><button class="eye" id="eyeBtn" onclick="toggleReveal()">👁 أظهر</button></div>
+    <div class="stage q" id="stage"></div>
+
+    <div class="ctrl">
+      <button class="nb" onclick="moveV(-1)" title="الآية السابقة">→</button>
+      <button class="btn gold" id="countBtn" onclick="countUp()"></button>
+      <button class="nb" onclick="moveV(1)" title="الآية التالية">←</button>
+    </div>
+    <div class="pills" id="steps"></div>
+    <div class="kbd">⌨️ في اللابتوب: <b>المسافة</b> = قرأتُها • <b>P</b> = تشغيل/إيقاف • <b>الأسهم</b> = تنقّل بين الآيات</div>
+  </div>
+  <div class="center"><button class="btn" onclick="go(4)">التالي: محطة التحدي 🎮</button></div>
+</section>
+
+<!-- 4 GAMES -->
+<section class="st" id="s4">
+  <h2 class="t"><span class="ic" style="background:var(--blue)">🎮</span>المحطة الرابعة: تحدَّ نفسك</h2>
+  <p class="sub">أربعة ألعاب تكشف لك مواضع الضعف قبل التسميع. النقاط تُحسب في المحاولة الأولى فقط!</p>
+  <div class="gtabs" id="gtabs">
+    <button data-g="ord" class="on">🔢 رتّب الآيات</button>
+    <button data-g="fill">✏️ أكمل الفراغ</button>
+    <button data-g="spot">🔍 اكتشف الخطأ</button>
+    <button data-g="mean">💡 لمن المعنى؟</button>
+  </div>
+  <div class="card" id="gBox"></div>
+  <div class="center"><button class="btn" onclick="go(5)">التالي: الإتقان 🏆</button></div>
+</section>
+
+<!-- 5 MASTERY -->
+<section class="st" id="s5">
+  <h2 class="t"><span class="ic" style="background:var(--gold)">🏆</span>المحطة الخامسة: تسميع الإتقان</h2>
+  <p class="sub">سمّع الصفحة كاملة غيبًا من أولها إلى آخرها. اضغط على أي كلمة نسيتها لتظهر، ثم قيّم نفسك بصدق في كل آية — الصدق هنا هو طريق الإتقان 🤍</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <button class="btn ghost sm" id="allBtn" onclick="playAll()">🔊 استمع للصفحة كاملة</button>
+      <button class="btn ghost sm" id="showAllBtn" onclick="toggleShowAll()">👁 أظهر النص للمراجعة</button>
+    </div>
+    <div id="mList" style="margin-top:8px"></div>
+  </div>
+  <div class="center"><button class="btn gold" style="font-size:18px" onclick="showCert()">🎓 اعرض شهادة الإتقان</button></div>
+  <div id="certBox"></div>
+</section>
+
+<footer>
+  <b>إعداد وتنفيذ: أنور بن سعيد الكناني</b><br>
+  معلم القرآن الكريم بمتوسطة يزيد بن رومان لتحفيظ القرآن الكريم بمكة المكرمة
+</footer>
+</main>
+
+<div class="pop" id="pop" onclick="closePop()">
+  <div class="popc" id="popc">
+    <button class="px">✕</button>
+    <div id="popBody"></div>
+    <div class="ptimer"><i id="popBar"></i></div>
+    <div class="phint">تختفي تلقائيًا • اضغط في أي مكان للإغلاق • <span onclick="holdPop(event)" id="holdTxt">📌 ثبّتها</span></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<audio id="aud" preload="none"></audio>
+
+<script>
+/* ============ DATA ============ */
+const SEC=[
+ {n:"المشهد الأول: توبة آدم وحواء والهبوط إلى الأرض",r:"الآيات ٢٣ – ٢٥",c:"var(--s0)",ic:"🌳"},
+ {n:"المشهد الثاني: نداءان لبني آدم — نعمة اللباس والتحذير من الشيطان",r:"الآيتان ٢٦ – ٢٧",c:"var(--s1)",ic:"👕"},
+ {n:"المشهد الثالث: الرد على المشركين وانقسام الناس فريقين",r:"الآيات ٢٨ – ٣٠",c:"var(--s2)",ic:"⚖️"}
+];
+const A=[
+ {n:23,s:0,ic:"🤲",ti:"دعاء التوبة",
+  t:"قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ",
+  m:"لما أكل آدم وحواء من الشجرة اعترفا بذنبهما فورًا، وقالا: يا ربنا أخطأنا في حق أنفسنا، وإن لم تغفر لنا ذنبنا وترحمنا لنكونن من الهالكين الخاسرين.",
+  m2:"اعتراف بالذنب وطلب المغفرة والرحمة",
+  l:"المؤمن إذا أخطأ اعترف وبادر إلى التوبة، ولم يتكبر أو يبرر خطأه.",
+  g:[["ظَلَمۡنَآ أَنفُسَنَا","أخطأنا في حق أنفسنا بالمعصية"],["ٱلۡخَٰسِرِينَ","الهالكين الذين خسروا الخير"]]},
+ {n:24,s:0,ic:"🌍",ti:"الهبوط إلى الأرض",
+  t:"قَالَ ٱهۡبِطُواْ بَعۡضُكُمۡ لِبَعۡضٍ عَدُوّٞۖ وَلَكُمۡ فِي ٱلۡأَرۡضِ مُسۡتَقَرّٞ وَمَتَٰعٌ إِلَىٰ حِينٖ",
+  m:"قال الله لآدم وحواء وإبليس: انزلوا من الجنة إلى الأرض، وستكون بينكم عداوة، ولكم في الأرض مكان تستقرون فيه وتنتفعون بما فيها إلى وقت انتهاء أعماركم.",
+  m2:"الأمر بالنزول إلى الأرض والإقامة فيها مدة محددة",
+  l:"الدنيا دار مؤقتة، والشيطان عدو دائم لنا فلنحذره.",
+  g:[["ٱهۡبِطُواْ","انزلوا"],["مُسۡتَقَرّٞ","مكان استقرار وإقامة"],["وَمَتَٰعٌ إِلَىٰ حِينٖ","انتفاع وتمتع إلى وقت انتهاء الأجل"]]},
+ {n:25,s:0,ic:"🌱",ti:"حياة ثم موت ثم بعث",
+  t:"قَالَ فِيهَا تَحۡيَوۡنَ وَفِيهَا تَمُوتُونَ وَمِنۡهَا تُخۡرَجُونَ",
+  m:"في الأرض تعيشون حياتكم، وفيها تموتون وتُدفنون، ومنها يخرجكم الله أحياءً يوم القيامة للحساب.",
+  m2:"الأرض مكان الحياة والموت والبعث",
+  l:"رحلة الإنسان ثلاث مراحل: حياة ← موت ← بعث، فلنستعد للمرحلة الأخيرة.",
+  g:[["تُخۡرَجُونَ","تُبعثون من قبوركم يوم القيامة"]]},
+ {n:26,s:1,ic:"👕",ti:"نعمة اللباس",
+  t:"يَٰبَنِيٓ ءَادَمَ قَدۡ أَنزَلۡنَا عَلَيۡكُمۡ لِبَاسٗا يُوَٰرِي سَوۡءَٰتِكُمۡ وَرِيشٗاۖ وَلِبَاسُ ٱلتَّقۡوَىٰ ذَٰلِكَ خَيۡرٞۚ ذَٰلِكَ مِنۡ ءَايَٰتِ ٱللَّهِ لَعَلَّهُمۡ يَذَّكَّرُونَ",
+  m:"يا بني آدم، أنعمنا عليكم بلباس يستر عوراتكم، ولباس للزينة والجمال، ولكنّ لباس التقوى (طاعة الله وخوفه) خير من ذلك كله. وهذه النعم من دلائل قدرة الله لعلكم تتذكرون فتشكرون.",
+  m2:"نعمة اللباس الساتر ولباس الزينة، ولباس التقوى خير منهما",
+  l:"الستر نعمة من الله، وأجمل لباس يلبسه المسلم هو التقوى.",
+  g:[["يُوَٰرِي","يستر ويغطي"],["سَوۡءَٰتِكُمۡ","عوراتكم"],["وَرِيشٗا","لباس الزينة والجمال"],["لِبَاسُ ٱلتَّقۡوَىٰ","طاعة الله وخشيته والعمل الصالح"]]},
+ {n:27,s:1,ic:"🛡️",ti:"احذروا الشيطان",
+  t:"يَٰبَنِيٓ ءَادَمَ لَا يَفۡتِنَنَّكُمُ ٱلشَّيۡطَٰنُ كَمَآ أَخۡرَجَ أَبَوَيۡكُم مِّنَ ٱلۡجَنَّةِ يَنزِعُ عَنۡهُمَا لِبَاسَهُمَا لِيُرِيَهُمَا سَوۡءَٰتِهِمَآۚ إِنَّهُۥ يَرَىٰكُمۡ هُوَ وَقَبِيلُهُۥ مِنۡ حَيۡثُ لَا تَرَوۡنَهُمۡۗ إِنَّا جَعَلۡنَا ٱلشَّيَٰطِينَ أَوۡلِيَآءَ لِلَّذِينَ لَا يُؤۡمِنُونَ",
+  m:"يا بني آدم، لا يخدعنكم الشيطان فيوقعكم في المعصية كما خدع أبويكم آدم وحواء فكان سببًا في إخراجهما من الجنة، ونزع عنهما لباسهما لتظهر عوراتهما. إن الشيطان وجنوده يرونكم وأنتم لا ترونهم، وقد جعلنا الشياطين أنصارًا وأعوانًا للذين لا يؤمنون.",
+  m2:"تحذير من خداع الشيطان الذي يرانا ولا نراه",
+  l:"عدوٌّ يراك ولا تراه يحتاج منك يقظة دائمة: بالذكر والطاعة والاستعاذة.",
+  g:[["لَا يَفۡتِنَنَّكُمُ","لا يخدعنكم ولا يضلنكم"],["يَنزِعُ","يخلع ويُزيل"],["وَقَبِيلُهُۥ","جنوده وأعوانه"],["أَوۡلِيَآءَ","أنصارًا وأعوانًا"]]},
+ {n:28,s:2,ic:"🚫",ti:"حجة المقلّدين",
+  t:"وَإِذَا فَعَلُواْ فَٰحِشَةٗ قَالُواْ وَجَدۡنَا عَلَيۡهَآ ءَابَآءَنَا وَٱللَّهُ أَمَرَنَا بِهَاۗ قُلۡ إِنَّ ٱللَّهَ لَا يَأۡمُرُ بِٱلۡفَحۡشَآءِۖ أَتَقُولُونَ عَلَى ٱللَّهِ مَا لَا تَعۡلَمُونَ",
+  m:"وإذا فعل المشركون فعلًا قبيحًا (كطوافهم بالكعبة عراة) احتجوا بأنهم وجدوا آباءهم يفعلونه، وزعموا أن الله أمرهم به. قل لهم يا محمد: إن الله لا يأمر بالقبائح، أتنسبون إلى الله ما لا تعلمون كذبًا؟",
+  m2:"احتجاج المشركين بتقليد الآباء والرد عليهم",
+  l:"لا نتبع عادة خاطئة لمجرد أن الناس اعتادوها، والله لا يأمر إلا بالخير.",
+  g:[["فَٰحِشَةٗ","فعلة شديدة القبح"],["ٱلۡفَحۡشَآءِ","القبائح والمعاصي العظيمة"]]},
+ {n:29,s:2,ic:"🕌",ti:"بماذا أمر الله؟",
+  t:"قُلۡ أَمَرَ رَبِّي بِٱلۡقِسۡطِۖ وَأَقِيمُواْ وُجُوهَكُمۡ عِندَ كُلِّ مَسۡجِدٖ وَٱدۡعُوهُ مُخۡلِصِينَ لَهُ ٱلدِّينَۚ كَمَا بَدَأَكُمۡ تَعُودُونَ",
+  m:"قل يا محمد: أمر ربي بالعدل، وأمركم أن تتوجهوا إليه وحده في صلاتكم وعبادتكم في كل مكان سجود، وأن تدعوه مخلصين له العبادة، فكما خلقكم أول مرة يعيدكم بعد الموت.",
+  m2:"الأمر بالعدل والإخلاص في الصلاة والدعاء",
+  l:"الإخلاص روح العبادة؛ نصلي وندعو لله وحده لا لأجل الناس.",
+  g:[["بِٱلۡقِسۡطِ","بالعدل"],["وَأَقِيمُواْ وُجُوهَكُمۡ","توجّهوا إلى الله وحده في عبادتكم"],["مُخۡلِصِينَ لَهُ ٱلدِّينَ","تجعلون العبادة لله وحده"]]},
+ {n:30,s:2,ic:"⚖️",ti:"فريقان",
+  t:"فَرِيقًا هَدَىٰ وَفَرِيقًا حَقَّ عَلَيۡهِمُ ٱلضَّلَٰلَةُۚ إِنَّهُمُ ٱتَّخَذُواْ ٱلشَّيَٰطِينَ أَوۡلِيَآءَ مِن دُونِ ٱللَّهِ وَيَحۡسَبُونَ أَنَّهُم مُّهۡتَدُونَ",
+  m:"الناس فريقان: فريق وفّقه الله للهداية، وفريق وجب عليه الضلال؛ لأنهم اتخذوا الشياطين أنصارًا من دون الله، ومع ذلك يظنون أنهم على الحق والهدى.",
+  m2:"انقسام الناس إلى مهتدين وضالين يظنون أنهم مهتدون",
+  l:"ليس كل من ظن نفسه على الحق كان كذلك؛ فالميزان كتاب الله وسنة نبيه ﷺ.",
+  g:[["حَقَّ عَلَيۡهِمُ","وجبت عليهم وثبتت"],["وَيَحۡسَبُونَ","ويظنون"]]}
+];
+const D=[
+ {w:"ظَلَمۡنَآ أَنفُسَنَا",a:23,tg:"tj",n:"مدّ منفصل: تُمدّ «نَآ» أربع أو خمس حركات؛ لأن الهمزة جاءت في الكلمة التالية."},
+ {w:"وَإِن لَّمۡ",a:23,tg:"tj",n:"إدغام النون الساكنة في اللام بلا غنّة، فتُنطق: «وَإِلَّمْ»."},
+ {w:"لَنَكُونَنَّ",a:23,tg:"db",n:"نونان: الأولى مفتوحة خفيفة، والأخيرة مشددة مع غنّة كاملة حركتين."},
+ {w:"تَحۡيَوۡنَ",a:25,tg:"tn",n:"الياء مفتوحة بعدها واو ساكنة: «تَحْيَوْنَ» وليست «تَحْيُون»."},
+ {w:"يُوَٰرِي سَوۡءَٰتِكُمۡ",a:26,tg:"mn",n:"«يُوارِي» بمعنى يستر. و«سَوْءَاتِكُم»: واو ساكنة (لين) ثم همزة ممدودة."},
+ {w:"يَذَّكَّرُونَ",a:26,tg:"db",n:"شدّتان متتاليتان: على الذال ثم على الكاف — أعطِ كل شدة حقها."},
+ {w:"لَا يَفۡتِنَنَّكُمُ",a:27,tg:"db",n:"«يَفْتِنَنَّكُم»: نون مكسورة ثم نون مشددة مفتوحة مع غنّة."},
+ {w:"يَنزِعُ",a:27,tg:"tn",n:"بالعين (يخلع)، احذر قراءتها «يَنزِغُ» بالغين! وفيها إخفاء النون عند الزاي."},
+ {w:"فَٰحِشَةٗ ... بِٱلۡفَحۡشَآءِ",a:28,tg:"tn",n:"الأولى «فاحشة» بالألف بعد الفاء، والثانية «الفحشاء» بسكون الحاء ومدّ متصل."},
+ {w:"بِٱلۡقِسۡطِۖ",a:29,tg:"tj",n:"بالسين لا بالصاد، وعند الوقف تُقلقل الطاء قلقلة كبرى."},
+ {w:"عَلَيۡهِمُ ٱلضَّلَٰلَةُ",a:30,tg:"db",n:"تُضم الميم عند الوصل: «عَلَيْهِمُ الضَّلالة» لالتقاء الساكنين."},
+ {w:"أَنَّهُم مُّهۡتَدُونَ",a:30,tg:"tj",n:"إدغام شفوي: الميم الساكنة تُدغم في الميم بعدها مع غنّة حركتين."}
+];
+const TG={tj:["تجويد","t-tj"],db:["ضبط","t-db"],tn:["تنبيه","t-tn"],mn:["معنى","t-mn"]};
+const FILL=[
+ {a:23,p:"وَإِن لَّمۡ تَغۡفِرۡ لَنَا",x:"لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ",o:["وَتَرۡحَمۡنَا","وَتَهۡدِنَا","وَتَتُبۡ عَلَيۡنَا"]},
+  {a:25,p:"قَالَ فِيهَا تَحۡيَوۡنَ وَفِيهَا",x:"وَمِنۡهَا تُخۡرَجُونَ",o:["تَمُوتُونَ","تُبۡعَثُونَ","تُقۡبَرُونَ"]},
+  {a:26,p:"وَلِبَاسُ",x:"ذَٰلِكَ خَيۡرٞۚ",o:["ٱلتَّقۡوَىٰ","ٱلۡإِيمَٰنِ","ٱلۡحَيَآءِ"]},
+ {a:27,p:"إِنَّهُۥ يَرَىٰكُمۡ هُوَ",x:"مِنۡ حَيۡثُ لَا تَرَوۡنَهُمۡۗ",o:["وَقَبِيلُهُۥ","وَجُنُودُهُۥ","وَذُرِّيَّتُهُۥ"]},
+ {a:27,p:"إِنَّا جَعَلۡنَا ٱلشَّيَٰطِينَ أَوۡلِيَآءَ",x:"",o:["لِلَّذِينَ لَا يُؤۡمِنُونَ","مِن دُونِ ٱللَّهِ","لِلظَّٰلِمِينَ"]},
+ {a:28,p:"قُلۡ إِنَّ ٱللَّهَ لَا يَأۡمُرُ",x:"",o:["بِٱلۡفَحۡشَآءِۖ","بِٱلسُّوٓءِ","بِٱلۡمُنكَرِ"]},
+  {a:30,p:"إِنَّهُمُ ٱتَّخَذُواْ ٱلشَّيَٰطِينَ أَوۡلِيَآءَ",x:"",o:["مِن دُونِ ٱللَّهِ","لِلَّذِينَ لَا يُؤۡمِنُونَ"]},
+ {a:30,p:"وَيَحۡسَبُونَ أَنَّهُم",x:"",o:["مُّهۡتَدُونَ","مُصۡلِحُونَ","يُحۡسِنُونَ صُنۡعًا"]}
+];
+const SPOT=[
+ {a:23,f:"ٱلۡخَٰسِرِينَ",to:"ٱلظَّٰلِمِينَ"},
+ {a:26,f:"ٱلتَّقۡوَىٰ",to:"ٱلۡإِيمَٰنِ"},
+ {a:27,f:"يَنزِعُ",to:"يَنزِغُ"},
+ {a:30,f:"وَيَحۡسَبُونَ",to:"وَيَظُنُّونَ"}
+];
+
+/* ============ STATE ============ */
+const KEY="trip30min_v2";
+let st={name:"",cls:"",lesson:false,start:0,end:0,got:{},cur:0,hz:{},peeks:{},rate:{},stage:0,ordDone:false,fillI:0,spotI:0,meanI:0,meanOrder:null,visited:{}};
+try{const s=localStorage.getItem(KEY);if(s)st=Object.assign(st,JSON.parse(s));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const byN=n=>A.find(x=>x.n===n);
+const opening=a=>a.t.split(" ").slice(0,3).join(" ");
+
+const MAX = A.length*2 + D.length + A.length*10 + 10 + FILL.length*2 + SPOT.length*3 + A.length*2 + A.length*3;
+function pts(){return Object.values(st.got).reduce((s,v)=>s+v,0);}
+function setPts(k,v,over){ if(!over && k in st.got) return false; st.got[k]=v; save(); upd(); return true; }
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2200);}
+function confetti(n=24){const e=["⭐","✨","🌟","💚","📖"];for(let i=0;i<n;i++){const s=document.createElement("span");s.className="conf";s.textContent=e[i%e.length];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3000);}}
+
+/* ============ NAV / HEADER ============ */
+const NAV=[["🏁","البداية"],["🧠","الفهم"],["🎯","الضبط"],["🔁","الحفظ"],["🎮","التحدي"],["🏆","الإتقان"]];
+function renderNav(){
+  $("nav").innerHTML=NAV.map((x,i)=>`<button class="${st.stage===i?'on':''}" onclick="go(${i})">${x[0]} ${x[1]} ${stageDone(i)?'<span class="ok">✅</span>':''}</button>`).join("");
+}
+function stageDone(i){
+  if(i===1) return A.every(a=>("u"+a.n) in st.got);
+  if(i===2) return D.every((d,j)=>("d"+j) in st.got);
+  if(i===3) return A.every((a,j)=>st.hz[j]&&st.hz[j].done);
+  if(i===4) return st.ordDone && st.fillI>=FILL.length && st.spotI>=SPOT.length && st.meanI>=A.length;
+  if(i===5) return A.every(a=>st.rate[a.n]);
+  return false;
+}
+function go(i){
+  if(i>0 && !st.start){toast("✍️ اكتب اسمك ثم اضغط «ابدأ الرحلة»");i=0;}
+  if(st.stage===3 && i!==3) stopAudio();
+  st.stage=i;save();
+  document.querySelectorAll("section.st").forEach((s,j)=>s.classList.toggle("on",j===i));
+  renderNav(); window.scrollTo({top:0,behavior:"smooth"});
+  if(i===3) renderHifz();
+  if(i===4) renderGame(curGame);
+  if(i===5) renderMastery();
+}
+function upd(){
+  $("hPts").textContent="⭐ "+ar(pts());
+  $("hProg").style.width=Math.min(100,pts()/MAX*100)+"%";
+  renderNav();
+}
+function tick(){
+  if(!st.start) return;
+  const sec=Math.floor(((st.end||Date.now())-st.start)/1000);
+  const m=Math.floor(sec/60),s=sec%60;
+  $("hTime").textContent="⏱ "+ar(String(m).padStart(2,"0"))+":"+ar(String(s).padStart(2,"0"));
+  $("hTime").classList.toggle("warn",m>=30);
+}
+setInterval(tick,1000);
+
+function startTrip(){
+  const n=$("fName").value.trim();
+  if(!n){toast("✍️ اكتب اسمك أولًا");$("fName").focus();return;}
+  if(!st.lesson){toast("📖 اختر صفحة الدرس أولًا واعزم على حفظها");$("fLesson").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  st.name=n;st.cls=$("fClass").value;
+  if(!st.start) st.start=Date.now();
+  save();toast("بالتوفيق يا "+n+" 🌟 بسم الله نبدأ");go(1);
+}
+
+/* ============ START / MAP ============ */
+function renderMap(){
+  $("fName").value="";
+  if(st.cls) $("fClass").value=st.cls;
+  showLesson();
+}
+let popT=null,popHeld=false;
+let POPDUR=14000;
+function openPop(k){
+  let h; POPDUR = k==="plan"?14000:25000;
+  if(k==="plan"){
+    const P=[["🧠","الفهم","معنى كل آية وكلماتها الغريبة","٣ د"],["🎯","الضبط","الكلمات الصعبة ومفاتيح الربط","٣ د"],["🔁","الحفظ بالتكرار","نظرًا ← نصف مخفي ← غيبًا ← ربط","١٤ د"],["🎮","التحدي","أربع ألعاب سريعة","٤ د"],["🏆","الإتقان والشهادة","تسميع الصفحة كاملة","٣ د"]];
+    h=`<h3>⏱️ خطة النصف ساعة</h3><div class="ps">خمس محطات متتابعة — ابدأ بالأولى ولا تستعجل</div><div class="tl">${P.map((x,i)=>`<div class="tli" style="animation-delay:${.15+i*.18}s"><span class="e">${x[0]}</span><div><b>${ar(i+1)}. ${x[1]}</b><small>${x[2]}</small></div><span class="min">${x[3]}</span></div>`).join("")}</div><div class="tot">⏱ المجموع: ٢٧ دقيقة — وتبقى لك دقائق للمراجعة</div>`;
+  } else {
+    h=`<h3>🧭 خريطة معاني آيات الصفحة</h3><div class="ps">ثلاثة مشاهد بثلاثة ألوان — تذكّر اللون تتذكّر مكان الآية</div>`+
+      SEC.map((sc,si)=>`<div class="msec" style="animation-delay:${.15+si*.3}s"><div class="mh" style="background:${sc.c}"><span class="big">${sc.ic}</span><div>${sc.n}<small>${sc.r}</small></div></div><ul>${A.filter(a=>a.s===si).map(a=>`<li><span class="ayno" style="flex:0 0 auto">${ar(a.n)}</span><span>${a.ic} ${a.m2}</span></li>`).join("")}</ul></div>`).join("");
+  }
+  $("popBody").innerHTML=h;
+  const pop=$("pop"); pop.classList.remove("out"); popHeld=false; $("holdTxt").textContent="📌 ثبّتها";
+  void pop.offsetWidth; pop.classList.add("on");
+  const bar=$("popBar"); bar.style.transition="none"; bar.style.width="100%"; void bar.offsetWidth;
+  bar.style.transition=`width ${POPDUR}ms linear`; bar.style.width="0";
+  clearTimeout(popT); popT=setTimeout(closePop,POPDUR);
+}
+function holdPop(e){ e.stopPropagation(); popHeld=true; clearTimeout(popT); const bar=$("popBar"); bar.style.transition="none"; bar.style.width="100%"; $("holdTxt").textContent="✅ مثبّتة"; }
+function pickLesson(){ st.lesson=!st.lesson; save(); showLesson(); if(st.lesson) toast("🤝 بارك الله في عزمك — اضغط «ابدأ الرحلة»"); }
+function showLesson(){ $("fLesson").classList.toggle("on",!!st.lesson); $("pickHint").textContent=st.lesson?"✅ تم اختيار الصفحة":"👆 اضغط لاختيار الصفحة"; }
+function closePop(){ clearTimeout(popT); const pop=$("pop"); pop.classList.add("out"); setTimeout(()=>{pop.classList.remove("on","out");},600); }
+
+/* ============ UNDERSTAND ============ */
+function renderU(){
+  $("mushaf1").innerHTML=A.map(a=>`<span class="aya" style="box-shadow:inset 0 -3px 0 ${SEC[a.s].c}">${a.t}</span><span class="ayno">${ar(a.n)}</span> `).join("");
+  let h="",last=-1;
+  A.forEach(a=>{
+    if(a.s!==last){last=a.s;const s=SEC[a.s];h+=`<div class="mapi" style="background:${s.c};margin-top:18px"><span class="big">${s.ic}</span><div>${s.n}<small>${s.r}</small></div></div>`;}
+    const done=("u"+a.n) in st.got;
+    h+=`<div class="card ucard" style="border-right-color:${SEC[a.s].c}">
+      <div class="uh"><span class="em">${a.ic}</span><b>${a.ti}</b><span class="ayno">${ar(a.n)}</span></div>
+      <div class="uq q">${a.t}</div>
+      <div class="mean">📝 <b>المعنى:</b> ${a.m}</div>
+      <div class="glist">${a.g.map(g=>`<span class="gw" onclick="this.classList.toggle('open')"><span class="q">${g[0]}</span> <span class="gm">← ${g[1]}</span></span>`).join("")}</div>
+      <div class="lesson">🌿 <b>أستفيد:</b> ${a.l}</div>
+      <div style="margin-top:10px"><button class="btn sm ${done?'ghost':''}" id="ub${a.n}" onclick="uDone(${a.n})">${done?'✅ فهمتُها':'👍 فهمتُها'}</button></div>
+    </div>`;
+  });
+  $("uList").innerHTML=h;
+}
+function uDone(n){ if(setPts("u"+n,2)){toast("+٢ ⭐ أحسنت");} const b=$("ub"+n);b.textContent="✅ فهمتُها";b.classList.add("ghost"); }
+
+/* ============ DABT ============ */
+function renderD(){
+  $("dGrid").innerHTML=D.map((d,j)=>{const done=("d"+j) in st.got;return `<div class="dc ${done?'done':''}" id="dc${j}">
+    <div class="top"><span class="tag ${TG[d.tg][1]}">${TG[d.tg][0]}</span><span class="ayno">${ar(d.a)}</span></div>
+    <div class="dw q">${d.w}</div><div class="dn">${d.n}</div>
+    <div class="center" style="margin-top:8px"><button class="btn sm ${done?'ghost':''}" onclick="dDone(${j})">${done?'✅ ضبطتُها':'🎯 ضبطتُها'}</button></div></div>`}).join("");
+  $("chain").innerHTML=A.map((a,i)=>`<span class="lk" style="border-color:${SEC[a.s].c}">${a.t.split(" ").slice(0,a.n===26||a.n===27?3:2).join(" ")}</span>${i<A.length-1?'<span class="ar">←</span>':''}`).join("");
+}
+function dDone(j){ if(setPts("d"+j,1)) toast("+١ ⭐"); renderD(); }
+
+/* ============ HIFZ (simple) ============ */
+/* لكل آية: ٣ قراءات نظرًا ← ٢ بنصف مخفي ← ٢ غيبًا ← ربط بما قبلها */
+const LV={0:["👁","اقرأها نظرًا"],1:["🌗","اقرأها ونصف الكلمات مخفية"],3:["🎙️","سمّعها غيبًا"],L:["🔗","اربطها: سمّع من أول الصفحة إلى هنا"]};
+function plan(i){const p=[0,0,0,1,1,3,3]; if(i>0) p.push("L"); return p;}
+let vSec=105,vInt=null,revealed=false,revT=null;
+function hz(i){ if(!st.hz[i]) st.hz[i]={cnt:0,done:false}; return st.hz[i]; }
+function wordsHTML(text,lvl,key){
+  return text.split(" ").map((w,k)=>{
+    const hid = lvl===3 || (lvl===2 && k>0) || (lvl===1 && k%2===1);
+    return `<span class="w ${hid?'h':''}" onclick="peek(this,'${key}')">${w}</span>`;
+  }).join(" ");
+}
+function peek(el,key){
+  if(!el.classList.contains("h")) return;
+  el.classList.add("peek");el.classList.remove("h");
+  st.peeks[key]=(st.peeks[key]||0)+1;save();
+  setTimeout(()=>{ if(!revealed){el.classList.remove("peek");el.classList.add("h");} else el.classList.remove("peek"); },1800);
+}
+function toggleReveal(force){
+  revealed = force===undefined ? !revealed : force;
+  clearTimeout(revT);
+  document.querySelectorAll("#stage .w").forEach(w=>{
+    if(revealed){ if(w.classList.contains("h")){w.dataset.h=1;w.classList.remove("h");} }
+    else if(w.dataset.h){ w.classList.add("h"); delete w.dataset.h; }
+  });
+  $("eyeBtn").classList.toggle("on",revealed);
+  $("eyeBtn").textContent = revealed ? "🔒 أخفِ" : "👁 أظهر";
+  if(revealed) revT=setTimeout(()=>toggleReveal(false),4000);
+}
+function curStep(i){ const h=hz(i),p=plan(i); return h.done?null:p[h.cnt]; }
+function renderHifz(){
+  revealed=false;
+  const i=st.cur,a=A[i],h=hz(i),p=plan(i),stp=curStep(i);
+  $("dots").innerHTML=A.map((x,j)=>`<button class="dot ${j===i?'cur':''} ${hz(j).done?'done':''}" onclick="selV(${j})">${ar(x.n)}</button>`).join("");
+  let html;
+  if(h.done){ html=`<span class="aw">${a.t}</span> <span class="ayno">${ar(a.n)}</span>`; }
+  else if(stp==="L"){ html=A.slice(0,i+1).map(x=>`<span class="aw" data-n="${x.n}">${wordsHTML(x.t,3,"v"+i)}</span><span class="ayno">${ar(x.n)}</span>`).join(" "); }
+  else { html=`<span class="aw" data-n="${a.n}">${wordsHTML(a.t,stp,"v"+i)}</span> <span class="ayno">${ar(a.n)}</span>`; }
+  $("stage").innerHTML=html;
+  $("stepLbl").textContent = h.done ? "✅ أتقنت الآية "+ar(a.n)+" — بارك الله فيك" : LV[stp][0]+" "+LV[stp][1];
+  $("steps").innerHTML=p.map((x,k)=>{
+    const ok=h.done||k<h.cnt, cur=!h.done&&k===h.cnt;
+    return `<span class="pill ${ok?'ok':''} ${cur?'cur':''}">${ok?'✅':LV[x][0]}</span>`;
+  }).join("");
+  const b=$("countBtn");
+  if(h.done) b.textContent = i<A.length-1 ? "التالية ⬅️ الآية "+ar(A[i+1].n) : "🎉 انتقل إلى التحدي";
+  else b.textContent = `${LV[stp][0]} ${stp===3||stp==="L"?"سمّعتُها":"قرأتُها"} ✓  (${ar(h.cnt+1)} من ${ar(p.length)})`;
+  $("eyeBtn").style.visibility = (h.done||stp===0) ? "hidden" : "visible";
+  $("eyeBtn").classList.remove("on"); $("eyeBtn").textContent="👁 أظهر";
+  updPlayerTitle();
+}
+function selV(j){ stopAudio(); st.cur=j;save();resetVT();renderHifz(); $("dots").scrollIntoView({behavior:"smooth",block:"start"}); }
+function moveV(d){ const j=st.cur+d; if(j<0||j>=A.length) return; selV(j); }
+function resetVT(){ vSec=105; clearInterval(vInt); vInt=setInterval(()=>{ if(st.stage!==3) return; if(vSec>0) vSec--; },1000); }
+function countUp(){
+  const i=st.cur,h=hz(i),p=plan(i);
+  if(h.done){ const nx=A.findIndex((x,j)=>!hz(j).done); if(nx===-1){stopAudio();go(4);return;} selV(nx); return; }
+  h.cnt++;
+  if(h.cnt>=p.length){ h.done=true; setPts("h"+i,10); confetti(18); toast("🎉 أتقنت الآية "+ar(A[i].n)+" — +١٠ ⭐"); stopAudio(); }
+  else if(p[h.cnt]!==p[h.cnt-1]){ toast(LV[p[h.cnt]][0]+" "+LV[p[h.cnt]][1]); if(p[h.cnt]==="L") stopAudio(); }
+  save();renderHifz();
+}
+
+/* ============ AUDIO PLAYER ============ */
+const aud=$("aud");
+const P={list:[],idx:0,rep:3,done:0,on:false};
+try{const r=localStorage.getItem("trip30_rec");if(r)$("reciter").value=r; const rp=localStorage.getItem("trip30_rep"); if(rp)P.rep=+rp;}catch(e){}
+function saveRec(){try{localStorage.setItem("trip30_rec",$("reciter").value);}catch(e){}}
+function setRep(r){ P.rep=r; try{localStorage.setItem("trip30_rep",r);}catch(e){} document.querySelectorAll(".rp").forEach(b=>b.classList.toggle("on",+b.dataset.r===r)); updPlayerTitle(); }
+function url(n){return `https://everyayah.com/data/${$("reciter").value}/007${String(n).padStart(3,"0")}.mp3`;}
+const fmt=t=>{t=Math.floor(t||0);return ar(Math.floor(t/60))+":"+ar(String(t%60).padStart(2,"0"));};
+function stageList(){ const i=st.cur; return curStep(i)==="L" ? A.slice(0,i+1).map(x=>x.n) : [A[i].n]; }
+function updPlayerTitle(){
+  const rec=$("reciter").selectedOptions[0].text;
+  let t;
+  if(P.on && P.list.length) t=`🔊 الآية ${ar(P.list[P.idx])} • ${rec} • ${ar(P.done+1)}/${ar(P.rep)}`;
+  else { const l=stageList(); t = l.length>1 ? `🎧 من الآية ${ar(l[0])} إلى ${ar(l[l.length-1])} • ${rec}` : `🎧 الآية ${ar(l[0])} • ${rec}`; }
+  $("ptitle").textContent=t;
+}
+function setPP(state){ const b=$("pp"); b.classList.toggle("playing",state==="play"); b.textContent = state==="play"?"⏸":state==="load"?"⏳":"▶"; const m=$("allBtn"); if(m) m.textContent = (P.on && P.list.length===A.length) ? "⏸ إيقاف التلاوة" : "🔊 استمع للصفحة كاملة"; }
+function startList(list,rep){ P.list=list; P.idx=0; P.done=0; P.rep=rep; P.on=true; loadPlay(); }
+function loadPlay(){
+  aud.src=url(P.list[P.idx]); setPP("load"); markNow();
+  aud.play().catch(()=>{ setPP("stop"); P.on=false; markNow(); toast("⚠️ اضغط زر التشغيل مرة أخرى"); });
+  updPlayerTitle();
+}
+function togglePlay(){
+  if(P.on && !aud.paused){ aud.pause(); setPP("stop"); return; }
+  if(P.on && aud.paused && aud.src){ aud.play(); return; }
+  const r=+(document.querySelector(".rp.on")||{dataset:{r:3}}).dataset.r;
+  startList(stageList(), curStep(st.cur)==="L"?1:r);
+}
+function stopAudio(){ P.on=false; aud.pause(); aud.removeAttribute("src"); try{aud.load();}catch(e){} $("pfill").style.width="0"; $("ptime").textContent="٠:٠٠"; setPP("stop"); markNow(); updPlayerTitle(); }
+function markNow(){ document.querySelectorAll(".aw").forEach(x=>x.classList.toggle("now", P.on && +x.dataset.n===P.list[P.idx])); }
+aud.addEventListener("playing",()=>setPP("play"));
+aud.addEventListener("waiting",()=>setPP("load"));
+aud.addEventListener("timeupdate",()=>{ if(aud.duration){ $("pfill").style.width=(aud.currentTime/aud.duration*100)+"%"; $("ptime").textContent=fmt(aud.currentTime)+" / "+fmt(aud.duration); } });
+aud.addEventListener("ended",()=>{
+  if(!P.on) return;
+  P.idx++;
+  if(P.idx>=P.list.length){ P.done++; if(P.done<P.rep){ P.idx=0; loadPlay(); } else { P.on=false; setPP("stop"); markNow(); updPlayerTitle(); toast("✅ انتهى الاستماع — الآن اقرأ أنت"); } }
+  else loadPlay();
+});
+aud.addEventListener("error",()=>{ if(!aud.getAttribute("src")) return; P.on=false; setPP("stop"); markNow(); toast("⚠️ تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت"); });
+function seek(e){ if(!aud.duration) return; const r=$("pbar").getBoundingClientRect(); const x=(r.right-e.clientX)/r.width; aud.currentTime=Math.max(0,Math.min(1,x))*aud.duration; }
+function playAll(){ if(P.on && P.list.length===A.length){ stopAudio(); return; } startList(A.map(x=>x.n),1); toast("🔊 تشغيل الصفحة كاملة"); }
+document.addEventListener("keydown",e=>{
+  if(st.stage!==3 || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if(e.code==="Space"){ e.preventDefault(); countUp(); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); moveV(1); }
+  else if(e.key==="ArrowRight"){ e.preventDefault(); moveV(-1); }
+  else if(e.key==="p"||e.key==="P"||e.key==="ح"){ e.preventDefault(); togglePlay(); }
+});
+
+/* ============ GAMES ============ */
+let curGame="ord";
+document.querySelectorAll("#gtabs button").forEach(b=>b.onclick=()=>{curGame=b.dataset.g;document.querySelectorAll("#gtabs button").forEach(x=>x.classList.toggle("on",x===b));renderGame(curGame);});
+function renderGame(g){({ord:gOrd,fill:gFill,spot:gSpot,mean:gMean})[g]();}
+
+let ordNext=0,ordMis=0,ordList=[];
+function gOrd(){
+  ordNext=0;ordMis=0;ordList=shuffle(A);
+  $("gBox").innerHTML=`<div class="qmeta"><span>🔢 اضغط على بدايات الآيات بترتيبها الصحيح في الصفحة</span><span id="ordM"></span></div>
+   <div class="ord" style="margin-top:10px">${ordList.map(a=>`<button class="ordb q" data-n="${a.n}" onclick="ordTap(this)"><span class="num"></span>${opening(a)}</button>`).join("")}</div>
+   <div id="ordR"></div>`;
+}
+function ordTap(b){
+  if(b.classList.contains("right")) return;
+  const n=+b.dataset.n;
+  if(n===A[ordNext].n){ b.classList.add("right"); b.querySelector(".num").textContent="الآية "+ar(n); ordNext++;
+    if(ordNext===A.length){ const p=Math.max(0,10-ordMis*2); const first=!("ord" in st.got); setPts("ord",p); st.ordDone=true; save(); renderNav(); confetti(14);
+      $("ordR").innerHTML=`<div class="result">🎉 رتّبت الصفحة كاملة! الأخطاء: ${ar(ordMis)} ${first?'— حصلت على '+ar(p)+' ⭐':''}</div><div class="center"><button class="btn sm ghost" onclick="gOrd()">🔄 أعد اللعب للتدريب</button></div>`; }
+  } else { ordMis++; b.classList.add("wrong"); setTimeout(()=>b.classList.remove("wrong"),400); $("ordM").textContent="❌ "+ar(ordMis); }
+}
+
+function gFill(){
+  const i=st.fillI;
+  if(i>=FILL.length){ $("gBox").innerHTML=`<div class="result">✅ أنهيت «أكمل الفراغ»</div><div class="center"><button class="btn sm ghost" onclick="st.fillI=0;save();gFill()">🔄 أعد التدريب</button></div>`; return; }
+  const q=FILL[i],opts=shuffle(q.o);
+  $("gBox").innerHTML=`<div class="qmeta"><span>✏️ السؤال ${ar(i+1)} من ${ar(FILL.length)}</span><span>الآية ${ar(q.a)}</span></div>
+   <div class="qtxt q" style="margin-top:8px">${q.p} <span class="blank" id="blank">؟</span> ${q.x}</div>
+   <div class="opts">${opts.map(o=>`<button class="opt q" onclick="fillPick(this,${o===q.o[0]})">${o}</button>`).join("")}</div>`;
+  $("gBox")._try=0;
+}
+function fillPick(b,ok){
+  const box=$("gBox");
+  if(ok){ b.classList.add("right"); $("blank").textContent=b.textContent; if(box._try===0){ if(setPts("f"+st.fillI,2)) toast("+٢ ⭐ إجابة صحيحة"); } else toast("✅ صحيح");
+    document.querySelectorAll(".opt").forEach(x=>x.disabled=true); st.fillI++; save(); setTimeout(gFill,1100); renderNav(); }
+  else { box._try++; if(!("f"+st.fillI in st.got)) setPts("f"+st.fillI,0); b.classList.add("wrong"); b.disabled=true; }
+}
+
+function gSpot(){
+  const i=st.spotI;
+  if(i>=SPOT.length){ $("gBox").innerHTML=`<div class="result">✅ أنهيت «اكتشف الخطأ»</div><div class="center"><button class="btn sm ghost" onclick="st.spotI=0;save();gSpot()">🔄 أعد التدريب</button></div>`; return; }
+  const s=SPOT[i],a=byN(s.a),tk=a.t.split(" "),idx=tk.indexOf(s.f);tk[idx]=s.to;
+  $("gBox").innerHTML=`<div class="qmeta"><span>🔍 في الآية كلمة خاطئة واحدة — اضغط عليها!</span><span>${ar(i+1)} / ${ar(SPOT.length)}</span></div>
+   <div class="qtxt q spot" style="margin-top:8px">${tk.map((w,k)=>`<span class="w" onclick="spotTap(this,${k===idx})">${w}</span>`).join(" ")} <span class="ayno">${ar(a.n)}</span></div><div id="spotR"></div>`;
+  $("gBox")._try=0;
+}
+function spotTap(el,ok){
+  const box=$("gBox"),s=SPOT[st.spotI];
+  if(ok){ el.classList.add("bad"); $("spotR").innerHTML=`<div class="result">✅ أحسنت! الصواب: <span class="q fix" style="font-size:24px">${s.f}</span></div>`;
+    if(box._try===0){ if(setPts("s"+st.spotI,3)) toast("+٣ ⭐ عين يقظة!"); }
+    st.spotI++; save(); renderNav(); document.querySelectorAll(".spot .w").forEach(x=>x.onclick=null); setTimeout(gSpot,1800); }
+  else { box._try++; if(!("s"+st.spotI in st.got)) setPts("s"+st.spotI,0); el.classList.add("miss"); }
+}
+
+function gMean(){
+  if(!st.meanOrder){ st.meanOrder=shuffle(A.map(a=>a.n)); save(); }
+  const i=st.meanI;
+  if(i>=A.length){ $("gBox").innerHTML=`<div class="result">✅ أنهيت «لمن المعنى؟»</div><div class="center"><button class="btn sm ghost" onclick="st.meanI=0;st.meanOrder=null;save();gMean()">🔄 أعد التدريب</button></div>`; return; }
+  const n=st.meanOrder[i],a=byN(n);
+  const others=shuffle(A.filter(x=>x.n!==n)).slice(0,3);
+  const opts=shuffle([a,...others]);
+  $("gBox").innerHTML=`<div class="qmeta"><span>💡 أي آية تحمل هذا المعنى؟</span><span>${ar(i+1)} / ${ar(A.length)}</span></div>
+   <div class="mean" style="margin-top:8px;font-size:18px;text-align:center">${a.ic} ${a.m2}</div>
+   <div class="opts">${opts.map(o=>`<button class="opt q" onclick="meanPick(this,${o.n===n})">${opening(o)} ...</button>`).join("")}</div>`;
+  $("gBox")._try=0;
+}
+function meanPick(b,ok){
+  const box=$("gBox"),n=st.meanOrder[st.meanI];
+  if(ok){ b.classList.add("right"); if(box._try===0){ if(setPts("m"+n,2)) toast("+٢ ⭐ فهم عميق!"); } st.meanI++; save(); renderNav(); document.querySelectorAll(".opt").forEach(x=>x.disabled=true); setTimeout(gMean,1000); }
+  else { box._try++; if(!("m"+n in st.got)) setPts("m"+n,0); b.classList.add("wrong"); b.disabled=true; }
+}
+
+/* ============ MASTERY ============ */
+let showAll=false;
+function renderMastery(){
+  $("mList").innerHTML=A.map(a=>{const r=st.rate[a.n]||0;return `<div class="mrow">
+    <div class="stage q" id="ms${a.n}" style="box-shadow:inset -4px 0 0 ${SEC[a.s].c};padding-right:10px">${wordsHTML(a.t,showAll?0:3,"m"+a.n)} <span class="ayno">${ar(a.n)}</span></div>
+    <div class="rate">
+      <button class="r3 ${r===3?'on':''}" onclick="rate(${a.n},3)">🌟 أتقنتُها</button>
+      <button class="r2 ${r===2?'on':''}" onclick="rate(${a.n},2)">🙂 أخطأت قليلًا</button>
+      <button class="r1 ${r===1?'on':''}" onclick="rate(${a.n},1)">📌 تحتاج مراجعة</button>
+    </div></div>`}).join("");
+}
+function toggleShowAll(){showAll=!showAll;$("showAllBtn").textContent=showAll?"🔒 أخفِ النص":"👁 أظهر النص للمراجعة";renderMastery();}
+function rate(n,v){ st.rate[n]=v; setPts("r"+n,v,true); if(v===1) toast("📌 ارجع لهذه الآية في محطة الحفظ وكرّرها"); renderMastery(); }
+
+/* ============ CERTIFICATE ============ */
+function showCert(quiet){
+  st.certDone=true;
+  if(!st.end && stageDone(5)) st.end=Date.now();
+  save();
+  const p=pts(),pc=Math.round(p/MAX*100);
+  const stars=pc>=90?"⭐⭐⭐":pc>=70?"⭐⭐":pc>=45?"⭐":"✨";
+  const lvl=pc>=90?"متقن — ما شاء الله تبارك الله":pc>=70?"حافظ متميز":pc>=45?"في طريق الإتقان":"بداية مباركة — واصل!";
+  const sec=Math.floor(((st.end||Date.now())-st.start)/1000),mins=Math.max(1,Math.round(sec/60));
+  const hzDone=A.filter((a,j)=>hz(j).done).length;
+  const weak=A.filter(a=>st.rate[a.n]===1).map(a=>ar(a.n));
+  const d=new Date().toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});
+  $("certBox").innerHTML=`<div class="cert card" id="cert">
+    <div style="font-size:13px;color:var(--muted)">الإدارة العامة للتعليم بمنطقة مكة المكرمة<br>متوسطة يزيد بن رومان لتحفيظ القرآن الكريم</div>
+    <h3>🏅 شهادة إتمام رحلة الإتقان</h3>
+    <div>يشهد برنامج «رحلة إتقان الحفظ في نصف ساعة» بأن الطالب</div>
+    <div class="nm">${st.name||"—"}</div>
+    <div>${st.cls} • الدرس: سورة الأعراف (٢٣–٣٠)</div>
+    <div style="margin-top:6px">قد أتمّ حفظ سورة الأعراف من الآية ٢٣ إلى الآية ٣٠</div>
+    <div class="stars">${stars}</div>
+    <div style="font-weight:800;color:var(--gold);font-size:18px">${lvl}</div>
+    <div class="cgrid">
+      <div><b>${ar(p)}</b>من ${ar(MAX)} نقطة</div>
+      <div><b>${ar(pc)}٪</b>نسبة الإنجاز</div>
+      <div><b>${ar(mins)}</b>دقيقة</div>
+      <div><b>${ar(hzDone)}/٨</b>آيات بالتكرار</div>
+      <div><b>${ar(A.filter(a=>st.rate[a.n]===3).length)}/٨</b>آيات متقنة</div>
+      <div><b>${weak.length?weak.join("، "):"—"}</b>تحتاج مراجعة</div>
+    </div>
+    <div class="q" style="font-size:20px;color:var(--green)">وَلِبَاسُ ٱلتَّقۡوَىٰ ذَٰلِكَ خَيۡرٞۚ</div>
+    ${st.proj?`<div class="projLine">📝 تقويم الطالب للبرنامج: <b>${ar(st.proj)} / ١٠</b></div>`:""}
+    <div class="sign"><span>التاريخ<br>${d}</span><span>إعداد وتنفيذ<br>أنور بن سعيد الكناني<br><small>معلم القرآن الكريم</small></span></div>
+  </div>
+  <div class="card center noprint">
+    <h3 style="margin:0 0 4px;color:#123d2d">📝 تقويمك للمشروع من ١٠</h3>
+    <p class="sub" style="margin:0 0 8px">كم تعطي «رحلة إتقان الحفظ في نصف ساعة»؟ اختر درجة</p>
+    <div class="projRate">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<button class="${st.proj===v?'on':''} ${st.proj&&v<=st.proj?'fill':''}" onclick="rateProj(${v})">${ar(v)}</button>`).join("")}</div>
+    <div class="projMsg">${st.proj?projMsg(st.proj):""}</div>
+  </div>
+  <div class="card center noprint">
+    <button class="btn gold" style="font-size:18px" onclick="saveCertPDF()">📄 حفظ الشهادة PDF</button>
+    <p class="sub" style="margin:8px 0 0;font-size:12.5px">عند ظهور نافذة الطباعة اختر «حفظ بتنسيق PDF» ثم اضغط حفظ</p>
+  </div>`;
+  if(!quiet){ if(pc>=70) confetti(40); $("certBox").scrollIntoView({behavior:"smooth"}); }
+}
+function projMsg(v){ return v>=9?"🌟 جزاك الله خيرًا على تقويمك الرائع!":v>=7?"😊 شكرًا لك، سعدنا بمشاركتك":v>=5?"🙏 شكرًا لصراحتك، سنعمل على تحسينه":"💡 شكرًا لك، رأيك يهمّنا لتطوير البرنامج"; }
+function rateProj(v){ st.proj=v; save(); showCert(true); toast("📝 تقويمك: "+ar(v)+" / ١٠ — "+projMsg(v)); }
+function saveCertPDF(){
+  if(!$("cert")) return;
+  const old=document.title;
+  document.title="شهادة "+(st.name||"الطالب")+" - رحلة إتقان الحفظ في نصف ساعة";
+  setTimeout(()=>{ window.print(); setTimeout(()=>document.title=old,1500); },100);
+}
+/* ===== مسح بيانات الطالب بعد حفظ الشهادة أو انتهاء البرنامج ===== */
+function wipeStudent(){
+  try{localStorage.removeItem(KEY);}catch(e){}
+  $("fName").value="";
+}
+window.addEventListener("afterprint",()=>{ if(st.certDone){ wipeStudent(); toast("✅ تم حفظ الشهادة، ومُسح اسمك من البرنامج"); } });
+window.addEventListener("pagehide",()=>{ if(st.certDone) wipeStudent(); });
+/* إذا فُتح البرنامج بعد انتهاء طالب سابق يبدأ من جديد بلا اسم */
+if(st.certDone){ try{localStorage.removeItem(KEY);}catch(e){} st={name:"",cls:"",lesson:false,start:0,end:0,got:{},cur:0,hz:{},peeks:{},rate:{},stage:0,ordDone:false,fillI:0,spotI:0,meanI:0,meanOrder:null,visited:{}}; }
+/* ============ INIT ============ */
+renderMap();renderU();renderD();upd();tick();resetVT();setRep(P.rep);
+go(st.start?st.stage:0);
+</script>
+</body>
+</html>
